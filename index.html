@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>I wove my 2026</title>
+    <meta name="description" content="A year of commits woven as strip cloth: one strip per month, one row per day, from Lomé to Cergy." />
+    <meta property="og:title" content="I wove my 2026" />
+    <meta property="og:description" content="A year of commits woven as strip cloth: one strip per month, one row per day, from Lomé to Cergy." />
+    <meta property="og:image" content="https://patrickleondev.github.io/2026-archive/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <script type="module" crossorigin src="./assets/index-Ba39dgAk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C4szdhdS.css">
+  </head>
+  <body>
+    <a class="skip" href="#stories">Skip the cloth</a>
+    <header>
+      <h1>I wove my 2026</h1>
+      <p id="lead"></p>
+      <noscript><p>The cloth is drawn by JavaScript. Without it, you can still see it <a href="https://github.com/Patrickleondev/2026-archive">in the repository</a>.</p></noscript>
+    </header>
+
+    <main>
+      <section aria-label="The cloth" class="loom">
+        <ul id="key" aria-label="What each motif means"></ul>
+        <div id="cloth" tabindex="0" role="application" aria-label="Cloth of the year. Use the arrow keys to move from day to day." aria-describedby="reading"></div>
+        <div id="reading">
+          <canvas id="glass" aria-hidden="true"></canvas>
+          <div id="day" aria-live="polite"></div>
+          <div class="steps">
+            <button type="button" id="prev">Previous<span class="long"> day with work</span></button>
+            <button type="button" id="next">Next<span class="long"> day with work</span></button>
+            <button type="button" id="again">Weave it again</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="stories" aria-label="Nine places in the cloth"></section>
+
+      <section id="yours">
+        <h2>Now weave yours</h2>
+        <p>
+          Type a GitHub username. Your browser asks GitHub for the public commits of 2026 and weaves them here.
+          Nothing is sent to me, and your five busiest repositories get the five motifs.
+        </p>
+        <form id="form">
+          <label for="user">GitHub username</label>
+          <div><input id="user" name="user" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="39" pattern="[A-Za-z0-9\-]+" /><button>Weave</button></div>
+          <p id="status" role="status"></p>
+        </form>
+        <div id="yourcloth" hidden></div>
+        <ul id="yourkey" hidden></ul>
+        <button type="button" id="save" hidden>Save as PNG</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Narrow strips sewn edge to edge are how kente is made in Togo and Ghana. This cloth borrows that
+        construction. The five motifs are my own and do not claim the name or the meaning of any traditional pattern.
+      </p>
+      <p>
+        <a href="https://github.com/Patrickleondev/2026-archive">Code and data</a>
+        <a href="https://patrickleondev.github.io/portfolio/">Portfolio</a>
+        <a href="https://patrickleondev.github.io/portfolio/blog/">CTF writeups</a>
+      </p>
+      <p>
+        Set in Ojuju by Chisaokwu Joboson and Atkinson Hyperlegible Next by the Braille Institute.
+      </p>
+    </footer>
+  </body>
+</html>
