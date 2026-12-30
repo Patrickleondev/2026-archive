@@ -35,6 +35,7 @@ export function setupYours(swatch: (k: Kind) => HTMLCanvasElement, Cloth: new (r
   const button = $('form').querySelector('button')!;
   let year: Day[][] = [];
   let who = '';
+  new Cloth($('yourcloth'), strips(new Map(), () => CERGY, ''));
 
   $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -63,7 +64,6 @@ export function setupYours(swatch: (k: Kind) => HTMLCanvasElement, Cloth: new (r
       const box = $('yourcloth');
       box.replaceChildren();
       box.className = '';
-      box.hidden = false;
       box.setAttribute('role', 'img');
       box.setAttribute('aria-label', `Cloth of ${user}: ${hits.length} commits on ${work.size} days in 2026.`);
       const cloth = new Cloth(box, year);

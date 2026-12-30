@@ -1,4 +1,4 @@
-export interface Story { from: string; to: string; focus: string; title: string; text: string[]; photo?: { src: string; alt: string; w: number; h: number; tall?: boolean }; link?: [string, string] }
+export interface Story { from: string; to: string; focus: string; title: string; text: string[]; photo?: { src: string; alt: string; w: number; h: number; tall?: boolean }; link?: [string, string]; wide?: boolean }
 
 export const STORIES: Story[] = [
   {
@@ -49,7 +49,7 @@ export const STORIES: Story[] = [
     ],
   },
   {
-    from: '2026-09-05', to: '2026-09-15', focus: '2026-09-11',
+    from: '2026-09-05', to: '2026-09-15', focus: '2026-09-11', wide: true,
     title: 'The warp changes',
     text: [
       'On a loom, the warp is what is already there before you start working. Mine was red until 11 September, when I landed in France.',
@@ -77,7 +77,7 @@ export const STORIES: Story[] = [
     link: ['https://github.com/Patrickleondev/ProjetBD_SAE_Cergy', 'See the code'],
   },
   {
-    from: '2026-12-09', to: '2026-12-19', focus: '2026-12-14',
+    from: '2026-12-09', to: '2026-12-19', focus: '2026-12-14', wide: true,
     title: 'What the cloth cannot show',
     text: [
       'From 14 to 18 December there is nothing but blue. Those were my exams. October looks almost as empty. I had two missed weeks to catch up on and an algorithms midterm on 4 November, and neither of those happens in Git.',

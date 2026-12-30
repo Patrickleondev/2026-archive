@@ -40,6 +40,9 @@ const COUNT_ONLY = {
   'Patrickleondev/kya_hr': 'kya',
 };
 
+// Counted, but the message is left out. The page says so under that day.
+const HIDDEN = ['c48dcb7'];
+
 const cache = join(tmpdir(), 'cloth-26');
 mkdirSync(cache, { recursive: true });
 
@@ -78,7 +81,7 @@ const add = (commits, repo, kind, open) => {
     const day = (days[c.date.slice(0, 10)] ??= {});
     const e = (day[repo] ??= open ? { kind, n: 0, subjects: [] } : { kind, n: 0 });
     e.n++;
-    if (open) e.subjects.push([c.date.slice(11, 16), c.sha.slice(0, 7), c.subject.replace(/\s*[\u2013\u2014]\s*/g, ', ').slice(0, 140)]);
+    if (open && !HIDDEN.includes(c.sha.slice(0, 7))) e.subjects.push([c.date.slice(11, 16), c.sha.slice(0, 7), c.subject.replace(/\s*[\u2013\u2014]\s*/g, ', ').slice(0, 140)]);
   }
   console.log(String(n).padStart(4), repo);
 };

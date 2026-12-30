@@ -2,7 +2,7 @@ import '@fontsource-variable/ojuju';
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import './style.css';
 import { ENDS, PICKS, weave, type Day, type Kind } from './cloth';
-import { COMMITS, DAYS, MONTHS, WORKED, YEAR, spoken } from './year';
+import { COMMITS, DAYS, LANDED, MONTHS, WORKED, YEAR, spoken } from './year';
 import { STORIES } from './stories';
 import { setupYours } from './yours';
 
@@ -150,6 +150,12 @@ function read(i: number) {
       ul.append(li);
     }
     box.append(ul);
+    const hidden = day.work.reduce((n, w) => n + (w.subjects ? w.n - w.subjects.length : 0), 0);
+    if (hidden) {
+      const q = document.createElement('p');
+      q.textContent = `${hidden} message${hidden === 1 ? '' : 's'} not shown.`;
+      box.append(q);
+    }
   } else if (day.total) {
     const q = document.createElement('p');
     q.textContent = 'Work done for an organisation: the number is counted, the messages stay private.';
@@ -231,21 +237,26 @@ for (const s of STORIES) {
   const art = document.createElement('article');
   const cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
+  if (s.wide) art.className = 'wide';
+  if (s.from > '2026-09-11') art.classList.add('after');
   const box = document.createElement('div');
   const h = document.createElement('h2');
   h.textContent = s.title;
-  box.append(h);
+  const words = document.createElement('div');
+  words.className = 'words';
+  box.append(h, words);
   for (const t of s.text) {
     const p = document.createElement('p');
     p.textContent = t;
-    box.append(p);
+    words.append(p);
   }
   if (s.link) {
     const a = document.createElement('a');
     [a.href, a.textContent] = s.link;
-    box.append(a);
+    words.append(a);
   }
   art.append(cv, box);
+  if (s.photo && s.photo.w / s.photo.h < 2.4) box.className = 'pair';
   if (s.photo) {
     const img = new Image(s.photo.w, s.photo.h);
     img.loading = 'lazy';
@@ -257,22 +268,31 @@ for (const s of STORIES) {
   $('stories').append(art);
 
   // The ribbon always fills the height of its story, so it runs unbroken down the page.
+  // In a wide story it opens into a whole cloth: the same strip, sewn side by side.
   let drawn = '';
   const paint = () => {
-    const w = cv.clientWidth, h2 = art.clientHeight;
+    const phone = innerWidth <= 760;
+    const ribbon = $('stories').querySelector('canvas')!.clientWidth, h2 = art.clientHeight;
+    const w = s.wide && phone ? Math.round(art.clientWidth / 2) : ribbon;
+    const sewn = s.wide ? Math.ceil(art.clientWidth / w) : 1;
     if (!w || !h2) return;
     const cell = Math.max(3, Math.round((w * Math.min(2, devicePixelRatio)) / ENDS));
     const rows = Math.ceil(h2 / ((w / ENDS) * PICKS));
-    if (drawn === `${cell},${rows}`) return;
-    drawn = `${cell},${rows}`;
+    const now = `${cell},${rows},${sewn},${w}`;
+    if (drawn === now) return;
+    drawn = now;
+    if (s.wide) cv.style.width = `${sewn * w}px`;
     const a = DAYS.findIndex((d) => d.date === s.from);
     const b = DAYS.findIndex((d) => d.date === s.to);
     const mid = DAYS.findIndex((d) => d.date === s.focus);
-    const start = rows >= b - a + 1 ? Math.min(a, DAYS.length - rows) : Math.max(0, mid - (rows >> 1));
-    const full = weave(DAYS.slice(start, start + rows), cell);
-    cv.width = full.width;
+    const start = s.wide ? Math.max(0, Math.min(mid - Math.round(rows * (phone ? 0.15 : 0.3)), DAYS.length - rows)) : rows >= b - a + 1 ? Math.min(a, DAYS.length - rows) : Math.max(0, mid - (rows >> 1));
+    // Red and blue only meet in the story about it.
+    const land = DAYS.findIndex((d) => d.date === LANDED);
+    const first = s.wide ? start : s.to < LANDED ? Math.max(0, Math.min(start, land - rows)) : Math.max(start, land + 1);
+    const full = weave(DAYS.slice(first, first + rows), cell);
+    cv.width = full.width * sewn;
     cv.height = full.height;
-    cv.getContext('2d')!.drawImage(full, 0, 0);
+    for (let i = 0; i < sewn; i++) cv.getContext('2d')!.drawImage(full, i * full.width, 0);
   };
   new ResizeObserver(paint).observe(art);
 }

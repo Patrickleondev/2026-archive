@@ -4,7 +4,7 @@
 
 One strip per month, one row per day. My commits are the pattern. The threads underneath are the place I was living in: red for Lomé, blue for Cergy.
 
-Live: https://patrickleondev.github.io/2026-archive/
+Live: https://2026-archive.netlify.app/
 
 Made for the [DEV New Year Challenge: Build Your 2026 Archive](https://dev.to/challenges/new-year-2026-12-30).
 

@@ -49,9 +49,16 @@ h1 { font-size: clamp(3rem, 7.6vw, 7.5rem); font-weight: 800; line-height: 0.86;
 #stories { padding-top: 110px; }
 article { display: grid; grid-template-columns: minmax(200px, 30vw) minmax(0, 1fr); gap: clamp(20px, 6vw, 110px); position: relative; }
 article > canvas { position: absolute; left: 0; top: 0; width: 30vw; min-width: 200px; height: 100%; object-fit: cover; object-position: top; }
-article > div { grid-column: 2; padding: 0 var(--side) 130px 0; max-width: 760px; }
-article h2, #yours h2 { font-size: clamp(2.1rem, 4.3vw, 4rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.015em; margin-bottom: 22px; }
-article p { max-width: 58ch; margin-bottom: 1em; }
+article > div { grid-column: 2; padding: 0 var(--side) 130px 0; }
+.words { max-width: 60ch; }
+.after a { color: var(--blue); }
+
+/* The strip opens into a whole cloth and the text is a label sewn onto it. */
+article.wide { min-height: min(100vh, 1000px); overflow: hidden; align-items: end; }
+article.wide + article > div { padding-top: 110px; }
+article.wide > div { position: relative; padding: 34px 40px 26px; background: #fff; margin: 60px var(--side) 60px 0; max-width: 780px; }
+article h2, #yours h2 { font-size: clamp(2.1rem, 4.6vw, 5.4rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.015em; margin-bottom: 22px; }
+article p { max-width: 60ch; margin-bottom: 1em; }
 article a { display: inline-block; padding: 8px 0; }
 article img { display: block; width: 100%; height: auto; margin-top: 18px; }
 article img.tall { width: min(300px, 100%); }
@@ -67,13 +74,24 @@ form button:hover { background: var(--red); }
 #status { min-height: 1.6em; margin-top: 10px; }
 #yourcloth { margin: 0 calc(-1 * var(--side)); cursor: default; }
 #yourkey { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 20px 0; }
-#yourkey[hidden], #yourcloth[hidden] { display: none; }
+#yourcloth.waiting canvas { background: #fff; }
+#yourcloth.waiting { max-height: 330px; overflow: hidden; margin-bottom: -90px; }
+#yourkey[hidden] { display: none; }
 #yourkey li { display: flex; align-items: center; gap: 10px; }
 
 footer { padding: 48px var(--side) 72px; }
 footer p { max-width: 70ch; margin-bottom: 1em; }
 footer a { margin-right: 1.4em; display: inline-block; padding: 8px 0; }
 
+@media (min-width: 1200px) {
+  article > div { font-size: 1.25rem; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 clamp(28px, 3.5vw, 72px); align-items: start; }
+  article:not(.wide) > div:not(.pair) .words { max-width: none; columns: 2; column-gap: clamp(28px, 3.5vw, 72px); }
+  .words p { break-inside: avoid; }
+  .pair h2 { grid-column: 1 / -1; }
+  .pair img { margin-top: 8px; }
+  .pair img.tall { width: min(360px, 100%); }
+}
 @media (max-width: 1150px) { :root { --label: 0.85rem; } }
 @media (max-width: 960px) {
   .strips { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 14px; }
@@ -99,6 +117,9 @@ footer a { margin-right: 1.4em; display: inline-block; padding: 8px 0; }
   article { grid-template-columns: 1fr; gap: 0; }
   article > canvas { width: 72px; min-width: 0; }
   article > div { grid-column: 1; padding: 0 var(--side) 80px 92px; }
+  article.wide { min-height: 0; }
+  article.wide + article > div { padding-top: 70px; }
+  article.wide > div { margin: 210px 16px 40px; padding: 22px 18px 10px; }
 }
 /* A phone held sideways: keep most of the screen for the cloth. */
 @media (max-height: 500px) {
@@ -109,4 +130,5 @@ footer a { margin-right: 1.4em; display: inline-block; padding: 8px 0; }
   .steps { position: absolute; right: 8px; top: 8px; display: flex; padding: 0; }
   .steps #again, .long { display: none; }
 }
+@media (max-width: 360px) { article h2, #yours h2 { font-size: 1.8rem; } }
 @media print { #reading, #yours, .skip { display: none; } }
