@@ -14,17 +14,18 @@ export const STORIES: Story[] = [
     from: '2026-04-20', to: '2026-04-26', focus: '2026-04-24',
     title: 'A djinn, a kora and a Yoruba virtual machine',
     text: [
-      'April was the ECOWAS CTF, with 1,035 people registered across West Africa. I played as ITACHI in a team of three called DarkPulse and took the reverse engineering.',
-      'The challenges had names like Djinn, Ngoma and Yoruba VM. I solved all four in the reverse engineering category, then spent the 24th and 25th publishing the writeups so the next person has somewhere to start.',
+      'A CTF, short for capture the flag, is a hacking competition: you break into programs built for the occasion, and each one hides a line of text, the flag, that proves you got in. In April I played the ECOWAS CTF, with 1,035 people registered across West Africa.',
+      'I was ITACHI in a team of three called DarkPulse and took the reverse engineering, which means working out what a program does without having its source code.',
+      'The challenges had names like Djinn, Ngoma and Yoruba VM. I solved all four in the reverse engineering category, then spent the 24th and 25th publishing how I did it, so the next person has somewhere to start.',
     ],
     photo: { src: 'photos/stats.jpeg', alt: 'Scoreboard of the ECOWAS CTF by category. Reverse Engineering shows 4 out of 4 solved.', w: 1540, h: 516 },
-    link: ['https://patrickleondev.github.io/portfolio/blog/', 'Read the writeups'],
+    link: ['https://patrickleondev.github.io/portfolio/blog/', 'Read how I solved them'],
   },
   {
     from: '2026-05-11', to: '2026-05-19', focus: '2026-05-16',
     title: 'Gold is the colour of a job',
     text: [
-      'Most of the gold in this cloth is KYA-Energy, a solar company in Lomé. I arrived as an intern and stayed as a contractor, building the ERP that its departments use for leave requests, purchases and stock.',
+      'Most of the gold in this cloth is KYA-Energy, a solar company in Lomé. I arrived as an intern and stayed as a contractor, building the internal software its departments use for leave requests, purchases and stock.',
       'From 10 to 19 May I committed to it every single day.',
       'This is work for a company, so those days only carry a number. Their commit messages are not in the data.',
     ],
@@ -40,10 +41,10 @@ export const STORIES: Story[] = [
   },
   {
     from: '2026-08-13', to: '2026-08-21', focus: '2026-08-17',
-    title: 'Two CTFs that left no thread',
+    title: 'Two hacking competitions that left no thread',
     text: [
-      'This stretch of August looks idle. On the 17th I was playing HackerLab, a CTF from Benin, with my team. I was reversing the program of an industrial control station, then writing the exploit for it in Python.',
-      'A month later came Holmes CTF by Hack The Box, which I played alone. One case was the Android firmware of a car. I followed the malware through its encrypted stages until I had answered all 20 questions, and finished the notes after one in the morning.',
+      'This stretch of August looks idle. On the 17th I was playing HackerLab, a capture the flag from Benin, with my team. I was taking apart the program of an industrial control station to find its weak point, then writing the Python script that uses it to take control. All of it on a machine made for the game.',
+      'A month later came Holmes, by Hack The Box, which I played alone. There you are the investigator. One case was the software of a car dashboard with malware hidden inside. I followed it through its encrypted stages until I had answered all 20 questions, and finished the notes after one in the morning.',
       'I committed none of it, so the cloth does not know about either one.',
     ],
   },

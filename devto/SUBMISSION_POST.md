@@ -11,7 +11,7 @@ So I wove the year.
 Kente, the cloth woven in Togo and Ghana, is made of narrow strips sewn edge to edge. I borrowed that construction:
 
 - **A strip is a month.** There are twelve.
-- **A row is a day.** If I committed code, it gets a motif.
+- **A row is a day.** If I committed code, meaning I saved a piece of work in Git, it gets a motif.
 - **The threads underneath are the place I was living in.** Red for Lomé, blue for Cergy.
 
 **[See the cloth: patrickleondev.github.io/2026-archive](https://patrickleondev.github.io/2026-archive/)**
@@ -24,7 +24,7 @@ It holds **866 commits on 137 days**, in five motifs:
 
 | Motif | What I was doing |
 |---|---|
-| Green and gold zigzag | My job at KYA-Energy, a solar company in Lomé, where I build the ERP |
+| Green and gold zigzag | My job at KYA-Energy, a solar company in Lomé, where I build the software for leave requests, purchases and stock |
 | Orange and white blocks | Websites, starting with my portfolio |
 | Black and gold checks | Security |
 | Blue and maroon diamonds | University projects in Cergy |
@@ -36,7 +36,7 @@ I used commits because they were already dated and I could not embellish them. M
 
 **July, the black and gold checks.** I was an intern at the Agence Nationale de la Cybersécurité (ANCy), the national cybersecurity agency of Togo, supervised by Cyber Defense Africa. Five of us designed and set up a cybersecurity lab there.
 
-**24 and 25 April, the orange blocks.** That is me publishing writeups for the ECOWAS CTF, which had 1,035 people registered across West Africa. I played as ITACHI in a team of three and solved all four reverse engineering challenges.
+**24 and 25 April, the orange blocks.** A CTF, short for capture the flag, is a hacking competition: you break into programs built for the occasion, and each one hides a line of text, the flag, that proves you got in. I played the ECOWAS CTF as ITACHI, in a team of three, with 1,035 people registered across West Africa. I solved all four reverse engineering challenges, where you work out what a program does without its source code. The orange blocks are me publishing how I did it.
 
 **11 September, the line where red becomes blue.** The day I landed in France.
 
@@ -44,7 +44,7 @@ I used commits because they were already dated and I could not embellish them. M
 
 ### What the cloth misses
 
-I played two more CTFs, HackerLab with a team in August and Holmes alone in September, and committed none of that work, so you will not find it here. From 14 to 18 December the cloth is plain blue because I was sitting exams.
+I played two more of these competitions, HackerLab with a team in August and Holmes alone in September, and committed none of that work, so you will not find it here. From 14 to 18 December the cloth is plain blue because I was sitting exams.
 
 I left the holes and wrote about them on the page.
 
