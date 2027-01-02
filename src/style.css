@@ -93,7 +93,7 @@ footer a { margin-right: 1.4em; display: inline-block; padding: 8px 0; }
   .pair img.tall { width: min(360px, 100%); }
 }
 @media (max-width: 1150px) { :root { --label: 0.85rem; } }
-@media (max-width: 960px) {
+@media (max-width: 600px) {
   .strips { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 14px; }
 }
 @media (max-width: 1050px) {
@@ -129,6 +129,34 @@ footer a { margin-right: 1.4em; display: inline-block; padding: 8px 0; }
   #day h2 { font-size: 1.3rem; }
   .steps { position: absolute; right: 8px; top: 8px; display: flex; padding: 0; }
   .steps #again, .long { display: none; }
+}
+/* On a computer the whole year is on screen at once: cloth on the left, reading on the right. */
+@media (min-width: 1081px) and (min-height: 501px) {
+  :root {
+    --title: min(8.4vw, 16vh, 8.5rem);
+    --gap: clamp(24px, 2.6vw, 48px);
+    --cloth: min(100vw - 2 * var(--side) - var(--gap) - 350px, (100vh - var(--title) - 126px) * 1.93);
+  }
+  header, .loom { display: grid; grid-template-columns: var(--cloth) minmax(0, 520px); column-gap: var(--gap); padding: 0 var(--side); }
+  header { padding-top: 22px; padding-bottom: 34px; align-items: center; }
+  h1 { font-size: var(--title); white-space: nowrap; }
+  #lead { line-height: 1.4; }
+  .loom { grid-template-rows: auto minmax(250px, 1fr); }
+  #cloth { grid-row: 1 / 3; }
+  #key { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 0 14px; align-content: start; }
+  #key button { width: 100%; font-size: 1rem; white-space: nowrap; }
+  #key canvas { width: 52px; }
+  #reading { position: static; display: flex; flex-direction: column; height: 0; min-height: 100%; padding: 0; border-bottom: 0; }
+  #glass { display: none; }
+  #day { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px 0; overflow: visible; }
+  #day ul { flex: 1; min-height: 0; }
+  .steps { position: static; display: flex; gap: 6px; padding: 0; }
+  .steps button { flex: 1 1 auto; padding: 0 6px; font-size: 1rem; }
+  .steps #again { display: block; }
+  .long { display: none; }
+}
+@media (min-width: 1081px) and (min-height: 800px) {
+  #glass { display: block; flex: none; width: 100%; height: 150px; margin: 14px 0 0; object-fit: cover; }
 }
 @media (max-width: 360px) { article h2, #yours h2 { font-size: 1.8rem; } }
 @media print { #reading, #yours, .skip { display: none; } }

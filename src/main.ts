@@ -11,8 +11,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const plural = (n: number) => `${n} commit${n === 1 ? '' : 's'}`;
 
 $('lead').textContent =
-  `Each strip is a month and each row is a day. ${COMMITS} commits on ${WORKED} days became the pattern, ` +
-  `and the threads underneath are the place I was living in: red for Lomé, blue for Cergy.`;
+  `Each strip is a month, each row is a day. ${COMMITS} commits on ${WORKED} days make the pattern. ` +
+  `Red is Lomé, blue is Cergy.`;
 
 // ---------------------------------------------------------------- the cloth
 export class Cloth {
@@ -28,7 +28,7 @@ export class Cloth {
       const cv = document.createElement('canvas');
       cv.setAttribute('aria-hidden', 'true');
       const name = document.createElement('span');
-      name.textContent = innerWidth < 760 ? MONTHS[m].slice(0, 3) : MONTHS[m];
+      name.textContent = MONTHS[m].slice(0, 3);
       fig.append(name, cv);
       fig.style.setProperty('--days', String(days.length));
       root.append(fig);
@@ -41,6 +41,7 @@ export class Cloth {
   draw() {
     const w = this.cells[0].clientWidth;
     if (!w) return;
+    this.cells.forEach((c, m) => { c.firstElementChild!.textContent = w < 92 ? MONTHS[m].slice(0, 3) : MONTHS[m]; });
     const cell = Math.max(2, Math.min(8, Math.round((w * devicePixelRatio) / ENDS)));
     const key = `${cell}${this.only}`;
     if (key !== this.key) { this.cache.clear(); this.key = key; }
