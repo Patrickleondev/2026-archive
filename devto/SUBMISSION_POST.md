@@ -14,7 +14,7 @@ Kente, the cloth woven in Togo and Ghana, is made of narrow strips sewn edge to 
 - **A row is a day.** If I committed code, meaning I saved a piece of work in Git, it gets a motif.
 - **The threads underneath are the place I was living in.** Red for Lomé, blue for Cergy.
 
-**[See the cloth: 2026-archive.netlify.app](https://2026-archive.netlify.app/)**
+**[See the cloth: patrickleondev.github.io/2026-archive](https://patrickleondev.github.io/2026-archive/)**
 
 ### How to read it
 
@@ -50,7 +50,7 @@ I left the holes and wrote about them on the page.
 
 ## Demo
 
-**[2026-archive.netlify.app](https://2026-archive.netlify.app/)**
+**[patrickleondev.github.io/2026-archive](https://patrickleondev.github.io/2026-archive/)**
 
 ![The whole cloth, twelve strips from January to December](https://raw.githubusercontent.com/Patrickleondev/2026-archive/main/devto/1-the-whole-cloth.png)
 
